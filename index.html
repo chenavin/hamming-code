@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamming (7,4) Code Demonstration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-window">
+        <div class="layout-wrapper">
+            <div class="side-panel">
+                <h2>The Hamming(7,4) Code</h2>
+                <div class="explanation">
+                    <p>Hamming(7,4) is a single-error correcting code that uses a 7-bit codeword to transmit four bits
+                        of data. The sender computes three parity bits for each 4-bit data word, assembles the data and
+                        parity bits into a 7-bit codeword, and transmits this codeword. The receiver computes three
+                        parity check bits from the received 7-bit word. If no error occurred in transmission, all three
+                        parity check bits will be zero. If a single bit has been changed in transmission, the value of
+                        the three parity bits (interpreted as a 3-bit binary number) will indicate the position of the
+                        error, which can then be corrected.</p>
+                    <p>This Demonstration allows you to simulate such a transmission by setting the data bits to be
+                        transmitted at the top, and introducing an error, if desired, in any position of the transmitted
+                        word.</p>
+                </div>
+                <div class="credits">
+                    <p>Based on the <a href="https://demonstrations.wolfram.com/TheHamming74Code/"
+                            target="_blank">Mathematica Demonstration</a> by original contributor.</p>
+                </div>
+            </div>
+            <div class="app-container">
+
+                <!-- Data Section -->
+                <div class="section center-align">
+                    <div class="label">Data:</div>
+                    <table class="grid-table">
+                        <tr>
+                            <td class="cell bg-gray clickable" id="d1">0</td>
+                            <td class="cell bg-gray clickable" id="d2">0</td>
+                            <td class="cell bg-gray clickable" id="d3">1</td>
+                            <td class="cell bg-gray clickable" id="d4">1</td>
+                            <td class="no-border arrow"></td>
+                            <td class="no-border text-label">Parity</td>
+                        </tr>
+                        <tr>
+                            <td class="cell bg-pink" id="calc-q1-d1">0</td>
+                            <td class="cell bg-pink" id="calc-q1-d2">0</td>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-pink" id="calc-q1-d4">1</td>
+                            <td class="no-border arrow">&rarr;</td>
+                            <td class="cell bg-pink" id="q1">1</td>
+                        </tr>
+                        <tr>
+                            <td class="cell bg-green" id="calc-q2-d1">0</td>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-green" id="calc-q2-d3">1</td>
+                            <td class="cell bg-green" id="calc-q2-d4">1</td>
+                            <td class="no-border arrow">&rarr;</td>
+                            <td class="cell bg-green" id="q2">0</td>
+                        </tr>
+                        <tr>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-blue" id="calc-q3-d2">0</td>
+                            <td class="cell bg-blue" id="calc-q3-d3">1</td>
+                            <td class="cell bg-blue" id="calc-q3-d4">1</td>
+                            <td class="no-border arrow">&rarr;</td>
+                            <td class="cell bg-blue" id="q3">0</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Transmitted Word Section -->
+                <div class="section center-align">
+                    <div class="label">Transmitted word:</div>
+                    <table class="grid-table">
+                        <tr>
+                            <td class="cell bg-pink" id="t1">1</td>
+                            <td class="cell bg-green" id="t2">0</td>
+                            <td class="cell bg-gray" id="t3">0</td>
+                            <td class="cell bg-blue" id="t4">0</td>
+                            <td class="cell bg-gray" id="t5">0</td>
+                            <td class="cell bg-gray" id="t6">1</td>
+                            <td class="cell bg-gray" id="t7">1</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Error Induction Section -->
+                <div class="section center-align">
+                    <div class="label">Error:</div>
+                    <table class="grid-table no-border-table">
+                        <tr>
+                            <td class="empty-cell"><button class="err-btn" data-err="1"></button></td>
+                            <td class="empty-cell"><button class="err-btn" data-err="2"></button></td>
+                            <td class="empty-cell"><button class="err-btn" data-err="3"></button></td>
+                            <td class="empty-cell"><button class="err-btn active" data-err="4"></button></td>
+                            <td class="empty-cell"><button class="err-btn" data-err="5"></button></td>
+                            <td class="empty-cell"><button class="err-btn" data-err="6"></button></td>
+                            <td class="empty-cell"><button class="err-btn" data-err="7"></button></td>
+                            <td class="empty-cell" style="padding-left: 10px;"><button class="err-btn none"
+                                    data-err="0">None</button></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Received Word Section -->
+                <div class="section center-align">
+                    <div class="label">Received word:</div>
+                    <table class="grid-table">
+                        <tr>
+                            <td class="cell" id="r1">1</td>
+                            <td class="cell" id="r2">0</td>
+                            <td class="cell" id="r3">0</td>
+                            <td class="cell" id="r4">1</td>
+                            <td class="cell" id="r5">0</td>
+                            <td class="cell" id="r6">1</td>
+                            <td class="cell" id="r7">1</td>
+                            <td class="no-border arrow"></td>
+                            <td class="no-border text-label">Parity</td>
+                        </tr>
+                        <tr>
+                            <td class="cell bg-rx-pink" id="c1-r1">1</td>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-rx-pink" id="c1-r3">0</td>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-rx-pink" id="c1-r5">0</td>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-rx-pink" id="c1-r7">1</td>
+                            <td class="no-border arrow">&rarr;</td>
+                            <td class="cell bg-rx-pink" id="pc1">0</td>
+                        </tr>
+                        <tr>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-rx-yellow" id="c2-r2">0</td>
+                            <td class="cell bg-rx-yellow" id="c2-r3">0</td>
+                            <td class="cell empty"></td>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-rx-yellow" id="c2-r6">1</td>
+                            <td class="cell bg-rx-yellow" id="c2-r7">1</td>
+                            <td class="no-border arrow">&rarr;</td>
+                            <td class="cell bg-rx-yellow" id="pc2">0</td>
+                        </tr>
+                        <tr>
+                            <td class="cell empty"></td>
+                            <td class="cell empty"></td>
+                            <td class="cell empty"></td>
+                            <td class="cell bg-rx-cyan" id="c3-r4">1</td>
+                            <td class="cell bg-rx-cyan" id="c3-r5">0</td>
+                            <td class="cell bg-rx-cyan" id="c3-r6">1</td>
+                            <td class="cell bg-rx-cyan" id="c3-r7">1</td>
+                            <td class="no-border arrow">&rarr;</td>
+                            <td class="cell bg-rx-cyan" id="pc3">1</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Error check Section -->
+                <div class="section center-align error-check-sect">
+                    <div class="label">Error check:</div>
+                    <div class="err-check-display">
+                        <table class="grid-table inline-table">
+                            <tr>
+                                <td class="cell bg-rx-cyan small-cell" id="ec3">1</td>
+                                <td class="cell bg-rx-yellow small-cell" id="ec2">0</td>
+                                <td class="cell bg-rx-pink small-cell" id="ec1">0</td>
+                            </tr>
+                        </table>
+                        <span class="subscript">2</span>
+                        <span class="equals">= <span id="syndrome-dec">4</span></span>
+                    </div>
+                </div>
+
+                <!-- Corrected Word Section -->
+                <div class="section center-align">
+                    <div class="label">Corrected word:</div>
+                    <table class="grid-table">
+                        <tr>
+                            <td class="cell" id="cw1">1</td>
+                            <td class="cell" id="cw2">0</td>
+                            <td class="cell" id="cw3">0</td>
+                            <td class="cell text-red" id="cw4">0</td>
+                            <td class="cell" id="cw5">0</td>
+                            <td class="cell" id="cw6">1</td>
+                            <td class="cell" id="cw7">1</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

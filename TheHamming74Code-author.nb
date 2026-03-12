@@ -1,0 +1,1831 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 7.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       145,          7]
+NotebookDataLength[     83320,       1823]
+NotebookOptionsPosition[     76975,       1700]
+NotebookOutlinePosition[     79066,       1751]
+CellTagsIndexPosition[     78738,       1739]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["The Hamming(7,4) Code", "DemoTitle",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.454927869345911*^9, 3.45492787541652*^9}, 
+   3.4550490062317924`*^9},ExpressionUUID->"48742c5d-4126-48ca-9c25-\
+e9278646d50d"],
+
+Cell["", "InitializationSection",ExpressionUUID->"edaff184-756a-43c0-b800-426eaa327ab1"],
+
+Cell[CellGroupData[{
+
+Cell["", "ManipulateSection",ExpressionUUID->"0a611aa3-623a-49e0-ba3a-9eba2c8d32c1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "c", ",", "p", ",", "pc", ",", "tpc", ",", "cor", ",", "dt", ",", "q1", 
+       ",", "q2", ",", "q3", ",", "cw", ",", "b"}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"c", "[", "0", "]"}], ",", 
+         RowBox[{"c", "[", "1", "]"}], ",", 
+         RowBox[{"c", "[", "2", "]"}], ",", 
+         RowBox[{"c", "[", "3", "]"}], ",", 
+         RowBox[{"c", "[", "4", "]"}], ",", 
+         RowBox[{"c", "[", "5", "]"}], ",", 
+         RowBox[{"c", "[", "6", "]"}]}], "}"}], "=", 
+       RowBox[{"{", 
+        RowBox[{
+        "LightGray", ",", "LightPink", ",", "LightGreen", ",", "LightBlue", 
+         ",", "LightMagenta", ",", "LightYellow", ",", "LightCyan"}], "}"}]}],
+       ";", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"p", "[", "1", "]"}], "=", 
+       RowBox[{"{", 
+        RowBox[{
+        "1", ",", "0", ",", "1", ",", "0", ",", "1", ",", "0", ",", "1"}], 
+        "}"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"p", "[", "2", "]"}], "=", 
+       RowBox[{"{", 
+        RowBox[{
+        "0", ",", "1", ",", "1", ",", "0", ",", "0", ",", "1", ",", "1"}], 
+        "}"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"p", "[", "3", "]"}], "=", 
+       RowBox[{"{", 
+        RowBox[{
+        "0", ",", "0", ",", "0", ",", "1", ",", "1", ",", "1", ",", "1"}], 
+        "}"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"dt", "[", "n_", "]"}], ":=", 
+       RowBox[{"Item", "[", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+           RowBox[{"Toggler", "[", 
+            RowBox[{
+             RowBox[{"Dynamic", "@", 
+              RowBox[{"d", "[", 
+               RowBox[{"[", "n", "]"}], "]"}]}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0", ",", "1"}], "}"}], ",", 
+             RowBox[{"FrameMargins", "\[Rule]", "4"}]}], "]"}], ",", "Bold"}],
+           "]"}], ",", 
+         RowBox[{"Background", "\[Rule]", "LightGray"}], ",", 
+         RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"q1", ":=", 
+       RowBox[{"Mod", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"d", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], "+", 
+          RowBox[{"d", "[", 
+           RowBox[{"[", "2", "]"}], "]"}], "+", 
+          RowBox[{"d", "[", 
+           RowBox[{"[", "4", "]"}], "]"}]}], ",", "2"}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"q2", ":=", 
+       RowBox[{"Mod", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"d", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], "+", 
+          RowBox[{"d", "[", 
+           RowBox[{"[", "3", "]"}], "]"}], "+", 
+          RowBox[{"d", "[", 
+           RowBox[{"[", "4", "]"}], "]"}]}], ",", "2"}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"q3", ":=", 
+       RowBox[{"Mod", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"d", "[", 
+           RowBox[{"[", "2", "]"}], "]"}], "+", 
+          RowBox[{"d", "[", 
+           RowBox[{"[", "3", "]"}], "]"}], "+", 
+          RowBox[{"d", "[", 
+           RowBox[{"[", "4", "]"}], "]"}]}], ",", "2"}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"cw", ":=", 
+       RowBox[{"{", 
+        RowBox[{"q1", ",", "q2", ",", 
+         RowBox[{"d", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], ",", "q3", ",", 
+         RowBox[{"d", "[", 
+          RowBox[{"[", "2", "]"}], "]"}], ",", 
+         RowBox[{"d", "[", 
+          RowBox[{"[", "3", "]"}], "]"}], ",", 
+         RowBox[{"d", "[", 
+          RowBox[{"[", "4", "]"}], "]"}]}], "}"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"b", "[", "i_", "]"}], ":=", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"errBit", "\[Equal]", "i"}], ",", 
+         RowBox[{"1", "-", 
+          RowBox[{"cw", "[", 
+           RowBox[{"[", "i", "]"}], "]"}]}], ",", 
+         RowBox[{"cw", "[", 
+          RowBox[{"[", "i", "]"}], "]"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"pc", "[", "i_", "]"}], ":=", 
+       RowBox[{"Mod", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"p", "[", "i", "]"}], ".", 
+          RowBox[{"(", 
+           RowBox[{"b", "/@", 
+            RowBox[{"Range", "[", "7", "]"}]}], ")"}]}], ",", "2"}], "]"}]}], 
+      ";", "\[IndentingNewLine]", 
+      RowBox[{"tpc", ":=", 
+       RowBox[{
+        RowBox[{"4", 
+         RowBox[{"pc", "[", "3", "]"}]}], "+", 
+        RowBox[{"2", 
+         RowBox[{"pc", "[", "2", "]"}]}], "+", 
+        RowBox[{"pc", "[", "1", "]"}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"cor", ":=", 
+       RowBox[{"Flatten", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Item", "[", 
+           RowBox[{"\"\<Corrected word:\>\"", ",", 
+            RowBox[{"Alignment", "\[Rule]", "Right"}]}], "]"}], ",", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"Item", "[", 
+             RowBox[{"#", ",", 
+              RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}], "&"}], "/@", 
+           RowBox[{"ReplacePart", "[", 
+            RowBox[{
+             RowBox[{"b", "/@", 
+              RowBox[{"Range", "[", "7", "]"}]}], ",", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"tpc", "/.", 
+                RowBox[{"(", 
+                 RowBox[{"0", "\[Rule]", "8"}], ")"}]}], ")"}], "\[Rule]", 
+              RowBox[{"Style", "[", 
+               RowBox[{
+                RowBox[{"1", "-", 
+                 RowBox[{"b", "[", "tpc", "]"}]}], ",", "Red"}], "]"}]}]}], 
+            "]"}]}]}], "}"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Grid", "[", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"Join", "[", "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"Item", "[", 
+               RowBox[{"\"\<Data:\>\"", ",", 
+                RowBox[{"Alignment", "\[Rule]", "Right"}]}], "]"}], ",", 
+              RowBox[{"dt", "[", "1", "]"}], ",", 
+              RowBox[{"dt", "[", "2", "]"}], ",", 
+              RowBox[{"dt", "[", "3", "]"}], ",", 
+              RowBox[{"dt", "[", "4", "]"}], ",", "\"\<Parity\>\"", ",", 
+              "SpanFromLeft", ",", "SpanFromLeft", ",", "\"\<\>\""}], "}"}], 
+            ",", "\[IndentingNewLine]", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"\"\< \>\"", ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "1", "]"}], "]"}], ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "2", "]"}], "]"}], ",", "\"\<\>\"", ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "4", "]"}], "]"}], ",", "\"\<\[Rule]\>\"", ",", 
+               "q1", ",", "\"\<\>\"", ",", "\"\<\>\""}], "}"}], "/.", 
+             RowBox[{"{", 
+              RowBox[{"a_Integer", "\[RuleDelayed]", 
+               RowBox[{"Item", "[", 
+                RowBox[{"a", ",", 
+                 RowBox[{"Background", "\[Rule]", 
+                  RowBox[{"c", "[", "1", "]"}]}], ",", 
+                 RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]}], "}"}]}], ",",
+             "\[IndentingNewLine]", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"\"\< \>\"", ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "1", "]"}], "]"}], ",", "\"\<\>\"", ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "3", "]"}], "]"}], ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "4", "]"}], "]"}], ",", "\"\<\[Rule]\>\"", ",", 
+               "q2", ",", "\"\<\>\"", ",", "\"\<\>\""}], "}"}], "/.", 
+             RowBox[{"{", 
+              RowBox[{"a_Integer", "\[RuleDelayed]", 
+               RowBox[{"Item", "[", 
+                RowBox[{"a", ",", 
+                 RowBox[{"Background", "\[Rule]", 
+                  RowBox[{"c", "[", "2", "]"}]}], ",", 
+                 RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]}], "}"}]}], ",",
+             "\[IndentingNewLine]", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"\"\< \>\"", ",", "\"\<\>\"", ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "2", "]"}], "]"}], ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "3", "]"}], "]"}], ",", 
+               RowBox[{"d", "[", 
+                RowBox[{"[", "4", "]"}], "]"}], ",", "\"\<\[Rule]\>\"", ",", 
+               "q3", ",", "\"\<\>\"", ",", "\"\<\>\""}], "}"}], "/.", 
+             RowBox[{"{", 
+              RowBox[{"a_Integer", "\[RuleDelayed]", 
+               RowBox[{"Item", "[", 
+                RowBox[{"a", ",", 
+                 RowBox[{"Background", "\[Rule]", 
+                  RowBox[{"c", "[", "3", "]"}]}], ",", 
+                 RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]}], "}"}]}], ",",
+             "\[IndentingNewLine]", 
+            RowBox[{"{", "}"}], ",", "\[IndentingNewLine]", 
+            RowBox[{"Prepend", "[", 
+             RowBox[{
+              RowBox[{"MapThread", "[", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"Item", "[", 
+                  RowBox[{"#1", ",", 
+                   RowBox[{"Background", "\[Rule]", "#2"}], ",", 
+                   RowBox[{"Frame", "\[Rule]", "All"}], ",", 
+                   RowBox[{"ItemSize", "\[Rule]", 
+                    RowBox[{"{", 
+                    RowBox[{"2", ",", "2"}], "}"}]}]}], "]"}], "&"}], ",", 
+                "\[IndentingNewLine]", 
+                RowBox[{"{", 
+                 RowBox[{"cw", ",", "\[IndentingNewLine]", 
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"c", "[", "1", "]"}], ",", 
+                    RowBox[{"c", "[", "2", "]"}], ",", 
+                    RowBox[{"c", "[", "0", "]"}], ",", 
+                    RowBox[{"c", "[", "3", "]"}], ",", 
+                    RowBox[{"c", "[", "0", "]"}], ",", 
+                    RowBox[{"c", "[", "0", "]"}], ",", 
+                    RowBox[{"c", "[", "0", "]"}]}], "}"}]}], "}"}]}], "]"}], 
+              ",", 
+              RowBox[{"Item", "[", 
+               RowBox[{"\"\<Transmitted word:\>\"", ",", 
+                RowBox[{"Alignment", "\[Rule]", "Right"}], ",", 
+                RowBox[{"ItemSize", "\[Rule]", "10"}]}], "]"}]}], "]"}], ",", 
+            "\[IndentingNewLine]", 
+            RowBox[{"{", "}"}], ",", "\[IndentingNewLine]", 
+            RowBox[{"Prepend", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{"Item", "[", 
+                 RowBox[{
+                  RowBox[{"Setter", "[", 
+                   RowBox[{
+                    RowBox[{"Dynamic", "[", "errBit", "]"}], ",", "#", ",", 
+                    RowBox[{"If", "[", 
+                    RowBox[{
+                    RowBox[{"#", "\[Equal]", "8"}], ",", "\"\<None\>\"", ",", 
+                    "\"\< \>\""}], "]"}], ",", 
+                    RowBox[{
+                    "Appearance", "\[Rule]", "\"\<AbuttingLeftRight\>\""}]}], 
+                   "]"}], ",", 
+                  RowBox[{"ItemSize", "\[Rule]", 
+                   RowBox[{"If", "[", 
+                    RowBox[{
+                    RowBox[{"#", "\[Equal]", "8"}], ",", "4", ",", "2"}], 
+                    "]"}]}]}], "]"}], "&"}], "/@", 
+               RowBox[{"Range", "[", "8", "]"}]}], ",", 
+              RowBox[{"Item", "[", 
+               RowBox[{"\"\<Error:\>\"", ",", 
+                RowBox[{"Alignment", "\[Rule]", "Right"}]}], "]"}]}], "]"}], 
+            ",", "\[IndentingNewLine]", 
+            RowBox[{"{", "}"}], ",", "\[IndentingNewLine]", 
+            RowBox[{"Join", "[", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{"Item", "[", 
+                RowBox[{"\"\<Received word:\>\"", ",", 
+                 RowBox[{"Alignment", "\[Rule]", "Right"}], ",", 
+                 RowBox[{"ItemSize", "\[Rule]", "9"}]}], "]"}], "}"}], ",", 
+              "\[IndentingNewLine]", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"Item", "[", 
+                 RowBox[{
+                  RowBox[{"b", "[", "#", "]"}], ",", 
+                  RowBox[{"Background", "\[Rule]", "White"}], ",", 
+                  RowBox[{"Frame", "\[Rule]", "All"}], ",", 
+                  RowBox[{"ItemSize", "\[Rule]", 
+                   RowBox[{"{", 
+                    RowBox[{"2", ",", "2"}], "}"}]}]}], "]"}], "&"}], "/@", 
+               RowBox[{"Range", "[", "7", "]"}]}], ",", 
+              RowBox[{"{", 
+               RowBox[{"\"\<\>\"", ",", 
+                RowBox[{"Item", "[", 
+                 RowBox[{"\"\<Parity\>\"", ",", 
+                  RowBox[{"ItemSize", "\[Rule]", 
+                   RowBox[{"{", 
+                    RowBox[{"4", ",", "2"}], "}"}]}]}], "]"}]}], "}"}]}], 
+             "]"}]}], "\[IndentingNewLine]", "}"}], ",", 
+          "\[IndentingNewLine]", 
+          RowBox[{"Table", "[", "\[IndentingNewLine]", 
+           RowBox[{
+            RowBox[{"Which", "[", "\[IndentingNewLine]", 
+             RowBox[{
+              RowBox[{"j", "\[Equal]", "0"}], ",", "\"\<\>\"", ",", 
+              "\[IndentingNewLine]", 
+              RowBox[{
+               RowBox[{"j", "\[LessEqual]", "7"}], "&&", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"p", "[", "i", "]"}], "[", 
+                 RowBox[{"[", "j", "]"}], "]"}], "\[Equal]", "1"}]}], ",", 
+              RowBox[{"Item", "[", 
+               RowBox[{
+                RowBox[{"b", "[", "j", "]"}], ",", 
+                RowBox[{"Background", "\[Rule]", 
+                 RowBox[{"c", "[", 
+                  RowBox[{"i", "+", "3"}], "]"}]}], ",", 
+                RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}], ",", 
+              "\[IndentingNewLine]", 
+              RowBox[{"j", "\[Equal]", "8"}], ",", "\"\<\[Rule]\>\"", ",", 
+              "\[IndentingNewLine]", 
+              RowBox[{"j", "\[Equal]", "9"}], ",", 
+              RowBox[{"Item", "[", 
+               RowBox[{
+                RowBox[{"pc", "[", "i", "]"}], ",", 
+                RowBox[{"Background", "\[Rule]", 
+                 RowBox[{"c", "[", 
+                  RowBox[{"i", "+", "3"}], "]"}]}], ",", 
+                RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}], ",", 
+              "\[IndentingNewLine]", "True", ",", "\"\<\>\""}], 
+             "\[IndentingNewLine]", "]"}], ",", "\[IndentingNewLine]", 
+            RowBox[{"{", 
+             RowBox[{"i", ",", "3"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"j", ",", "0", ",", "10"}], "}"}]}], "]"}], ",", 
+          "\[IndentingNewLine]", 
+          RowBox[{"{", "\[IndentingNewLine]", 
+           RowBox[{
+            RowBox[{"{", "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"Item", "[", 
+               RowBox[{"\"\<Error check:\>\"", ",", 
+                RowBox[{"Alignment", "\[Rule]", "Right"}]}], "]"}], ",", 
+              RowBox[{"Item", "[", 
+               RowBox[{
+                RowBox[{"StringForm", "[", 
+                 RowBox[{
+                 "\"\<\!\(\*SubscriptBox[\(``\), \(\(\\\ \)\(2\)\)]\) = \
+``\>\"", ",", 
+                  RowBox[{"Grid", "[", 
+                   RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"Item", "[", 
+                    RowBox[{
+                    RowBox[{"pc", "[", "#", "]"}], ",", 
+                    RowBox[{"Background", "\[Rule]", 
+                    RowBox[{"c", "[", 
+                    RowBox[{"#", "+", "3"}], "]"}]}]}], "]"}], "&"}], "/@", 
+                    RowBox[{"{", 
+                    RowBox[{"3", ",", "2", ",", "1"}], "}"}]}], "}"}], ",", 
+                    RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}], ",", 
+                  "tpc"}], "]"}], ",", 
+                RowBox[{"Alignment", "\[Rule]", "Left"}]}], "]"}], ",", 
+              "SpanFromLeft"}], "}"}], ",", "\[IndentingNewLine]", 
+            RowBox[{"{", "}"}], ",", "\[IndentingNewLine]", "cor"}], 
+           "\[IndentingNewLine]", "}"}]}], "\[IndentingNewLine]", "]"}], ",", 
+        "\[IndentingNewLine]", 
+        RowBox[{"Alignment", "\[Rule]", 
+         RowBox[{"{", 
+          RowBox[{"Center", ",", "Center"}], "}"}]}], ",", 
+        RowBox[{"ItemSize", "\[Rule]", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", "2"}], "}"}]}], ",", 
+        RowBox[{"BaseStyle", "\[Rule]", 
+         RowBox[{"{", 
+          RowBox[{"FontFamily", "\[Rule]", "\"\<Times\>\""}], "}"}]}]}], 
+       "]"}]}]}], "\[IndentingNewLine]", "]"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"d", ",", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0", ",", "1", ",", "1"}], "}"}]}], "}"}], ",", 
+     RowBox[{"Tuples", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", "1"}], "}"}], ",", "4"}], "]"}], ",", 
+     RowBox[{"ControlType", "\[Rule]", "None"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"errBit", ",", "6"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+      "1", ",", "2", ",", "3", ",", "4", ",", "5", ",", "6", ",", "7", ",", 
+       "8"}], "}"}], ",", 
+     RowBox[{"ControlType", "\[Rule]", "None"}]}], "}"}], ",", 
+   RowBox[{"AutorunSequencing", "\[Rule]", 
+    RowBox[{"{", "2", "}"}]}]}], "\[IndentingNewLine]", "]"}]], "Input",
+ CellChangeTimes->{{3.454856039800961*^9, 3.454856122661581*^9}, {
+   3.4548562446835117`*^9, 3.454856252454159*^9}, {3.454857025982945*^9, 
+   3.454857168960845*^9}, {3.4548572130745687`*^9, 3.454857231490994*^9}, {
+   3.454857275588846*^9, 3.454857357724721*^9}, {3.454857403983344*^9, 
+   3.4548575071584272`*^9}, 3.454857664316633*^9, {3.454857843729653*^9, 
+   3.454857880178731*^9}, {3.454857912524282*^9, 3.454857919946542*^9}, {
+   3.454857988344399*^9, 3.454858002613223*^9}, {3.454858162968899*^9, 
+   3.45485817181809*^9}, {3.454858213511364*^9, 3.454858226832518*^9}, {
+   3.4548583866494093`*^9, 3.4548584454754744`*^9}, {3.454858509259962*^9, 
+   3.454858662082182*^9}, {3.454858734021494*^9, 3.454858745580143*^9}, {
+   3.454858916349918*^9, 3.4548589164415216`*^9}, {3.454859062567094*^9, 
+   3.454859140426714*^9}, {3.4548591744680233`*^9, 3.4548591892076178`*^9}, 
+   3.454859257675131*^9, {3.454859305991043*^9, 3.4548593065812607`*^9}, 
+   3.4548593424272413`*^9, {3.454859395294647*^9, 3.4548594438292313`*^9}, {
+   3.454859489927207*^9, 3.454859515233378*^9}, {3.454859550695281*^9, 
+   3.454859612076823*^9}, {3.454859652943297*^9, 3.454859684125883*^9}, {
+   3.4548597323859663`*^9, 3.454859807469136*^9}, {3.454860046550209*^9, 
+   3.454860069705027*^9}, {3.454860116323347*^9, 3.454860139654915*^9}, {
+   3.454860200901075*^9, 3.4548602014589443`*^9}, {3.454860288121023*^9, 
+   3.454860302037861*^9}, {3.454860386789605*^9, 3.454860387846547*^9}, {
+   3.454860726781382*^9, 3.454860727594298*^9}, {3.454860795434327*^9, 
+   3.454860795675668*^9}, {3.454860894239503*^9, 3.4548609015343313`*^9}, {
+   3.454861160479718*^9, 3.4548611817894*^9}, {3.454861332463456*^9, 
+   3.454861399504464*^9}, {3.454861464083487*^9, 3.454861556834894*^9}, {
+   3.454861594768409*^9, 3.454861698775552*^9}, {3.454861863180819*^9, 
+   3.454861964794978*^9}, {3.454862010694131*^9, 3.454862061173625*^9}, {
+   3.454862149624627*^9, 3.454862215683845*^9}, {3.45486232058986*^9, 
+   3.454862336857822*^9}, {3.454862388317605*^9, 3.45486239363341*^9}, {
+   3.4548624299181013`*^9, 3.454862511027079*^9}, {3.4548626247374163`*^9, 
+   3.4548626444146223`*^9}, {3.454862854732387*^9, 3.454863013487509*^9}, {
+   3.454863052583542*^9, 3.4548631125773907`*^9}, {3.4548631454797363`*^9, 
+   3.454863219152516*^9}, {3.4548848092092657`*^9, 3.45488481181147*^9}, {
+   3.4549263888955803`*^9, 3.4549264044119253`*^9}, {3.454926451608979*^9, 
+   3.454926547923234*^9}, {3.454926642043507*^9, 3.454926780539819*^9}, {
+   3.454926860547106*^9, 3.454926896146266*^9}, {3.454926936018898*^9, 
+   3.4549269409604073`*^9}, {3.4549270031042337`*^9, 3.454927095435416*^9}, {
+   3.4549271270820217`*^9, 3.454927129080224*^9}, {3.454927326819277*^9, 
+   3.454927332307664*^9}, {3.45492770050355*^9, 3.454927755441168*^9}, {
+   3.454927961102281*^9, 3.4549279797936707`*^9}, {3.454928195261836*^9, 
+   3.4549281964039497`*^9}, {3.4550409302281*^9, 3.455040931103187*^9}, {
+   3.455040964792556*^9, 3.4550409933434105`*^9}, {3.4554759991656075`*^9, 
+   3.4554760140951*^9}},
+ CellID->1136648352,ExpressionUUID->"d903eade-8652-4e4f-a2c0-c8267fb134c8"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`d$$ = {0, 0, 1, 1}, $CellContext`errBit$$ = 
+    4, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`d$$], {1, 0, 1, 1}}, {{0, 0, 0, 0}, {0, 0, 0, 1}, {0,
+       0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 1}, {0, 1, 1, 0}, {0, 
+      1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1, 0}, {1, 0, 1, 1}, {1, 1,
+       0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 1, 1}}}, {{
+       Hold[$CellContext`errBit$$], 6}, {1, 2, 3, 4, 5, 6, 7, 8}}}, 
+    Typeset`size$$ = {421., {233.172119140625, 238.827880859375}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = 
+    True, $CellContext`d$1936100$$ = 0, $CellContext`errBit$1936101$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`d$$ = {1, 0, 1, 1}, $CellContext`errBit$$ = 
+        6}, "ControllerVariables" :> {
+        Hold[$CellContext`d$$, $CellContext`d$1936100$$, 0], 
+        Hold[$CellContext`errBit$$, $CellContext`errBit$1936101$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      Module[{$CellContext`c$, $CellContext`p$, $CellContext`pc$, \
+$CellContext`tpc$, $CellContext`cor$, $CellContext`dt$, $CellContext`q1$, \
+$CellContext`q2$, $CellContext`q3$, $CellContext`cw$, $CellContext`b$}, {
+           $CellContext`c$[0], 
+           $CellContext`c$[1], 
+           $CellContext`c$[2], 
+           $CellContext`c$[3], 
+           $CellContext`c$[4], 
+           $CellContext`c$[5], 
+           $CellContext`c$[6]} = {
+          LightGray, LightPink, LightGreen, LightBlue, LightMagenta, 
+           LightYellow, LightCyan}; $CellContext`p$[1] = {1, 0, 1, 0, 1, 0, 
+          1}; $CellContext`p$[2] = {0, 1, 1, 0, 0, 1, 1}; $CellContext`p$[
+          3] = {0, 0, 0, 1, 1, 1, 1}; $CellContext`dt$[
+           Pattern[$CellContext`n$, 
+            Blank[]]] := Item[
+           Style[
+            Toggler[
+             Dynamic[
+              Part[$CellContext`d$$, $CellContext`n$]], {0, 1}, FrameMargins -> 
+             4], Bold], Background -> LightGray, Frame -> 
+           All]; $CellContext`q1$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 2] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q2$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q3$ := 
+         Mod[Part[$CellContext`d$$, 2] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 
+           2]; $CellContext`cw$ := {$CellContext`q1$, $CellContext`q2$, 
+           Part[$CellContext`d$$, 1], $CellContext`q3$, 
+           Part[$CellContext`d$$, 2], 
+           Part[$CellContext`d$$, 3], 
+           Part[$CellContext`d$$, 4]}; $CellContext`b$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := 
+         If[$CellContext`errBit$$ == $CellContext`i$, 1 - 
+           Part[$CellContext`cw$, $CellContext`i$], 
+           Part[$CellContext`cw$, $CellContext`i$]]; $CellContext`pc$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := Mod[
+           Dot[
+            $CellContext`p$[$CellContext`i$], 
+            Map[$CellContext`b$, 
+             Range[7]]], 2]; $CellContext`tpc$ := 
+         4 $CellContext`pc$[3] + 
+          2 $CellContext`pc$[2] + $CellContext`pc$[1]; $CellContext`cor$ := 
+         Flatten[{
+            Item["Corrected word:", Alignment -> Right], 
+            Map[Item[#, Frame -> All]& , 
+             ReplacePart[
+              Map[$CellContext`b$, 
+               Range[7]], ReplaceAll[$CellContext`tpc$, 0 -> 8] -> 
+              Style[1 - $CellContext`b$[$CellContext`tpc$], Red]]]}]; Grid[
+          Join[{{
+             Item["Data:", Alignment -> Right], 
+             $CellContext`dt$[1], 
+             $CellContext`dt$[2], 
+             $CellContext`dt$[3], 
+             $CellContext`dt$[4], "Parity", SpanFromLeft, SpanFromLeft, ""}, 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], 
+              Part[$CellContext`d$$, 2], "", 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q1$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[1], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], "", 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q2$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[2], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", "", 
+              Part[$CellContext`d$$, 2], 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q3$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[3], Frame -> 
+                All]}], {}, 
+            Prepend[
+             MapThread[
+             Item[#, Background -> #2, Frame -> All, 
+               ItemSize -> {2, 2}]& , {$CellContext`cw$, {
+                $CellContext`c$[1], 
+                $CellContext`c$[2], 
+                $CellContext`c$[0], 
+                $CellContext`c$[3], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0]}}], 
+             Item[
+             "Transmitted word:", Alignment -> Right, ItemSize -> 10]], {}, 
+            Prepend[
+             Map[Item[
+               Setter[
+                Dynamic[$CellContext`errBit$$], #, 
+                If[# == 8, "None", " "], Appearance -> "AbuttingLeftRight"], 
+               ItemSize -> If[# == 8, 4, 2]]& , 
+              Range[8]], 
+             Item["Error:", Alignment -> Right]], {}, 
+            Join[{
+              Item["Received word:", Alignment -> Right, ItemSize -> 9]}, 
+             Map[Item[
+               $CellContext`b$[#], Background -> White, Frame -> All, 
+               ItemSize -> {2, 2}]& , 
+              Range[7]], {"", 
+              Item["Parity", ItemSize -> {4, 2}]}]}, 
+           Table[
+            Which[$CellContext`j == 0, "", 
+             And[$CellContext`j <= 7, Part[
+                $CellContext`p$[$CellContext`i], $CellContext`j] == 1], 
+             Item[
+              $CellContext`b$[$CellContext`j], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], $CellContext`j == 8, "\[Rule]", $CellContext`j == 9, 
+             Item[
+              $CellContext`pc$[$CellContext`i], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], True, ""], {$CellContext`i, 3}, {$CellContext`j, 0, 
+             10}], {{}, {
+             Item["Error check:", Alignment -> Right], 
+             Item[
+              StringForm["\!\(\*SubscriptBox[\(``\), \(\( \)\(2\)\)]\) = ``", 
+               Grid[{
+                 Map[Item[
+                   $CellContext`pc$[#], 
+                   Background -> $CellContext`c$[# + 3]]& , {3, 2, 1}]}, 
+                Frame -> All], $CellContext`tpc$], Alignment -> Left], 
+             SpanFromLeft}, {}, $CellContext`cor$}], 
+          Alignment -> {Center, Center}, ItemSize -> {2, 2}, 
+          BaseStyle -> {FontFamily -> "Times"}]], 
+      "Specifications" :> {{{$CellContext`d$$, {1, 0, 1, 1}}, {{0, 0, 0, 0}, {
+         0, 0, 0, 1}, {0, 0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 
+         1}, {0, 1, 1, 0}, {0, 1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1,
+          0}, {1, 0, 1, 1}, {1, 1, 0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 
+         1, 1}}, ControlType -> None}, {{$CellContext`errBit$$, 6}, {1, 2, 3, 
+         4, 5, 6, 7, 8}, ControlType -> None}}, 
+      "Options" :> {AutorunSequencing -> {2}}, 
+      "DefaultOptions" :> {ControllerLinking -> True}],
+     ImageSizeCache->{463., {262., 267.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{{3.890612678327395*^9, 3.8906126922439528`*^9}},
+ CellID->87949421,ExpressionUUID->"a2077cfe-2497-4ab5-8bc8-d5ee0dcddcf7"]
+}, {2}]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "ManipulateCaptionSection",ExpressionUUID->"ee651a9a-e351-4b7e-8a61-1e0d2eac907a"],
+
+Cell["\<\
+Hamming(7,4) is a single-error correcting code that uses a 7-bit codeword to \
+transmit four bits of data. The sender computes three parity bits for each \
+4-bit data word, assembles the data and parity bits into a 7-bit codeword, \
+and transmits this codeword. The receiver computes three parity check bits \
+from the received 7-bit word. If no error occurred in transmission, all three \
+parity check bits will be zero. If a single bit has been changed in \
+transmission, the value of the three parity bits (interpreted as a 3-bit \
+binary number) will indicate the position of the error, which can then be \
+corrected.\
+\>", "ManipulateCaption",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.45486351635296*^9, 3.4548639388655376`*^9}, {
+   3.454864021069042*^9, 3.45486402107526*^9}, {3.4550409931123877`*^9, 
+   3.4550409931443906`*^9}, {3.455049017919442*^9, 3.4550490458729253`*^9}, {
+   3.455049076045186*^9, 
+   3.4550490767483206`*^9}},ExpressionUUID->"5a26c875-3563-4cf4-98ba-\
+77606c3b9bb1"],
+
+Cell["\<\
+This Demonstration allows you to simulate such a transmission by setting the \
+data bits to be transmitted at the top, and introducing an error, if desired, \
+in any position of the transmitted word. \
+\>", "ManipulateCaption",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.454864022763878*^9, 3.454864112662952*^9}, {
+   3.454864285738496*^9, 3.454864291836492*^9}, {3.45486436364533*^9, 
+   3.454864369119301*^9}, {3.4550409931523914`*^9, 3.455041010224098*^9}},
+ CellID->1786587344,ExpressionUUID->"85d1b2b1-082d-4857-9f97-24c9c1cbceee"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "ThumbnailSection",ExpressionUUID->"bd76309c-c1b5-401f-8f77-9f30f2703441"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`d$$ = {1, 0, 1, 1}, $CellContext`errBit$$ = 
+    6, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`d$$], {1, 0, 1, 1}}, {{0, 0, 0, 0}, {0, 0, 0, 1}, {0,
+       0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 1}, {0, 1, 1, 0}, {0, 
+      1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1, 0}, {1, 0, 1, 1}, {1, 1,
+       0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 1, 1}}}, {{
+       Hold[$CellContext`errBit$$], 6}, {1, 2, 3, 4, 5, 6, 7, 8}}}, 
+    Typeset`size$$ = {421., {233.172119140625, 238.827880859375}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = 
+    True, $CellContext`d$1936155$$ = 0, $CellContext`errBit$1936156$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`d$$ = {1, 0, 1, 1}, $CellContext`errBit$$ = 
+        6}, "ControllerVariables" :> {
+        Hold[$CellContext`d$$, $CellContext`d$1936155$$, 0], 
+        Hold[$CellContext`errBit$$, $CellContext`errBit$1936156$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      Module[{$CellContext`c$, $CellContext`p$, $CellContext`pc$, \
+$CellContext`tpc$, $CellContext`cor$, $CellContext`dt$, $CellContext`q1$, \
+$CellContext`q2$, $CellContext`q3$, $CellContext`cw$, $CellContext`b$}, {
+           $CellContext`c$[0], 
+           $CellContext`c$[1], 
+           $CellContext`c$[2], 
+           $CellContext`c$[3], 
+           $CellContext`c$[4], 
+           $CellContext`c$[5], 
+           $CellContext`c$[6]} = {
+          LightGray, LightPink, LightGreen, LightBlue, LightMagenta, 
+           LightYellow, LightCyan}; $CellContext`p$[1] = {1, 0, 1, 0, 1, 0, 
+          1}; $CellContext`p$[2] = {0, 1, 1, 0, 0, 1, 1}; $CellContext`p$[
+          3] = {0, 0, 0, 1, 1, 1, 1}; $CellContext`dt$[
+           Pattern[$CellContext`n$, 
+            Blank[]]] := Item[
+           Style[
+            Toggler[
+             Dynamic[
+              Part[$CellContext`d$$, $CellContext`n$]], {0, 1}, FrameMargins -> 
+             4], Bold], Background -> LightGray, Frame -> 
+           All]; $CellContext`q1$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 2] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q2$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q3$ := 
+         Mod[Part[$CellContext`d$$, 2] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 
+           2]; $CellContext`cw$ := {$CellContext`q1$, $CellContext`q2$, 
+           Part[$CellContext`d$$, 1], $CellContext`q3$, 
+           Part[$CellContext`d$$, 2], 
+           Part[$CellContext`d$$, 3], 
+           Part[$CellContext`d$$, 4]}; $CellContext`b$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := 
+         If[$CellContext`errBit$$ == $CellContext`i$, 1 - 
+           Part[$CellContext`cw$, $CellContext`i$], 
+           Part[$CellContext`cw$, $CellContext`i$]]; $CellContext`pc$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := Mod[
+           Dot[
+            $CellContext`p$[$CellContext`i$], 
+            Map[$CellContext`b$, 
+             Range[7]]], 2]; $CellContext`tpc$ := 
+         4 $CellContext`pc$[3] + 
+          2 $CellContext`pc$[2] + $CellContext`pc$[1]; $CellContext`cor$ := 
+         Flatten[{
+            Item["Corrected word:", Alignment -> Right], 
+            Map[Item[#, Frame -> All]& , 
+             ReplacePart[
+              Map[$CellContext`b$, 
+               Range[7]], ReplaceAll[$CellContext`tpc$, 0 -> 8] -> 
+              Style[1 - $CellContext`b$[$CellContext`tpc$], Red]]]}]; Grid[
+          Join[{{
+             Item["Data:", Alignment -> Right], 
+             $CellContext`dt$[1], 
+             $CellContext`dt$[2], 
+             $CellContext`dt$[3], 
+             $CellContext`dt$[4], "Parity", SpanFromLeft, SpanFromLeft, ""}, 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], 
+              Part[$CellContext`d$$, 2], "", 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q1$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[1], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], "", 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q2$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[2], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", "", 
+              Part[$CellContext`d$$, 2], 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q3$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[3], Frame -> 
+                All]}], {}, 
+            Prepend[
+             MapThread[
+             Item[#, Background -> #2, Frame -> All, 
+               ItemSize -> {2, 2}]& , {$CellContext`cw$, {
+                $CellContext`c$[1], 
+                $CellContext`c$[2], 
+                $CellContext`c$[0], 
+                $CellContext`c$[3], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0]}}], 
+             Item[
+             "Transmitted word:", Alignment -> Right, ItemSize -> 10]], {}, 
+            Prepend[
+             Map[Item[
+               Setter[
+                Dynamic[$CellContext`errBit$$], #, 
+                If[# == 8, "None", " "], Appearance -> "AbuttingLeftRight"], 
+               ItemSize -> If[# == 8, 4, 2]]& , 
+              Range[8]], 
+             Item["Error:", Alignment -> Right]], {}, 
+            Join[{
+              Item["Received word:", Alignment -> Right, ItemSize -> 9]}, 
+             Map[Item[
+               $CellContext`b$[#], Background -> White, Frame -> All, 
+               ItemSize -> {2, 2}]& , 
+              Range[7]], {"", 
+              Item["Parity", ItemSize -> {4, 2}]}]}, 
+           Table[
+            Which[$CellContext`j == 0, "", 
+             And[$CellContext`j <= 7, Part[
+                $CellContext`p$[$CellContext`i], $CellContext`j] == 1], 
+             Item[
+              $CellContext`b$[$CellContext`j], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], $CellContext`j == 8, "\[Rule]", $CellContext`j == 9, 
+             Item[
+              $CellContext`pc$[$CellContext`i], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], True, ""], {$CellContext`i, 3}, {$CellContext`j, 0, 
+             10}], {{}, {
+             Item["Error check:", Alignment -> Right], 
+             Item[
+              StringForm["\!\(\*SubscriptBox[\(``\), \(\( \)\(2\)\)]\) = ``", 
+               Grid[{
+                 Map[Item[
+                   $CellContext`pc$[#], 
+                   Background -> $CellContext`c$[# + 3]]& , {3, 2, 1}]}, 
+                Frame -> All], $CellContext`tpc$], Alignment -> Left], 
+             SpanFromLeft}, {}, $CellContext`cor$}], 
+          Alignment -> {Center, Center}, ItemSize -> {2, 2}, 
+          BaseStyle -> {FontFamily -> "Times"}]], 
+      "Specifications" :> {{{$CellContext`d$$, {1, 0, 1, 1}}, {{0, 0, 0, 0}, {
+         0, 0, 0, 1}, {0, 0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 
+         1}, {0, 1, 1, 0}, {0, 1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1,
+          0}, {1, 0, 1, 1}, {1, 1, 0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 
+         1, 1}}, ControlType -> None}, {{$CellContext`errBit$$, 6}, {1, 2, 3, 
+         4, 5, 6, 7, 8}, ControlType -> None}}, 
+      "Options" :> {AutorunSequencing -> {2}}, 
+      "DefaultOptions" :> {ControllerLinking -> True}],
+     ImageSizeCache->{463., {262., 267.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellID->44940442,ExpressionUUID->"d1edef9e-6e10-464f-9dce-194c286b81c2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "SnapshotsSection",ExpressionUUID->"ee8335e7-3297-4342-a6b4-4ae738e6854c"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`d$$ = {0, 1, 0, 1}, $CellContext`errBit$$ = 
+    8, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`d$$], {0, 1, 0, 1}}, {{0, 0, 0, 0}, {0, 0, 0, 1}, {0,
+       0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 1}, {0, 1, 1, 0}, {0, 
+      1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1, 0}, {1, 0, 1, 1}, {1, 1,
+       0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 1, 1}}}, {{
+       Hold[$CellContext`errBit$$], 8}, {1, 2, 3, 4, 5, 6, 7, 8}}}, 
+    Typeset`size$$ = {421., {233.172119140625, 238.827880859375}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = 
+    True, $CellContext`d$1936210$$ = 0, $CellContext`errBit$1936211$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`d$$ = {0, 1, 0, 1}, $CellContext`errBit$$ = 
+        8}, "ControllerVariables" :> {
+        Hold[$CellContext`d$$, $CellContext`d$1936210$$, 0], 
+        Hold[$CellContext`errBit$$, $CellContext`errBit$1936211$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      Module[{$CellContext`c$, $CellContext`p$, $CellContext`pc$, \
+$CellContext`tpc$, $CellContext`cor$, $CellContext`dt$, $CellContext`q1$, \
+$CellContext`q2$, $CellContext`q3$, $CellContext`cw$, $CellContext`b$}, {
+           $CellContext`c$[0], 
+           $CellContext`c$[1], 
+           $CellContext`c$[2], 
+           $CellContext`c$[3], 
+           $CellContext`c$[4], 
+           $CellContext`c$[5], 
+           $CellContext`c$[6]} = {
+          LightGray, LightPink, LightGreen, LightBlue, LightMagenta, 
+           LightYellow, LightCyan}; $CellContext`p$[1] = {1, 0, 1, 0, 1, 0, 
+          1}; $CellContext`p$[2] = {0, 1, 1, 0, 0, 1, 1}; $CellContext`p$[
+          3] = {0, 0, 0, 1, 1, 1, 1}; $CellContext`dt$[
+           Pattern[$CellContext`n$, 
+            Blank[]]] := Item[
+           Style[
+            Toggler[
+             Dynamic[
+              Part[$CellContext`d$$, $CellContext`n$]], {0, 1}, FrameMargins -> 
+             4], Bold], Background -> LightGray, Frame -> 
+           All]; $CellContext`q1$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 2] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q2$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q3$ := 
+         Mod[Part[$CellContext`d$$, 2] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 
+           2]; $CellContext`cw$ := {$CellContext`q1$, $CellContext`q2$, 
+           Part[$CellContext`d$$, 1], $CellContext`q3$, 
+           Part[$CellContext`d$$, 2], 
+           Part[$CellContext`d$$, 3], 
+           Part[$CellContext`d$$, 4]}; $CellContext`b$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := 
+         If[$CellContext`errBit$$ == $CellContext`i$, 1 - 
+           Part[$CellContext`cw$, $CellContext`i$], 
+           Part[$CellContext`cw$, $CellContext`i$]]; $CellContext`pc$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := Mod[
+           Dot[
+            $CellContext`p$[$CellContext`i$], 
+            Map[$CellContext`b$, 
+             Range[7]]], 2]; $CellContext`tpc$ := 
+         4 $CellContext`pc$[3] + 
+          2 $CellContext`pc$[2] + $CellContext`pc$[1]; $CellContext`cor$ := 
+         Flatten[{
+            Item["Corrected word:", Alignment -> Right], 
+            Map[Item[#, Frame -> All]& , 
+             ReplacePart[
+              Map[$CellContext`b$, 
+               Range[7]], ReplaceAll[$CellContext`tpc$, 0 -> 8] -> 
+              Style[1 - $CellContext`b$[$CellContext`tpc$], Red]]]}]; Grid[
+          Join[{{
+             Item["Data:", Alignment -> Right], 
+             $CellContext`dt$[1], 
+             $CellContext`dt$[2], 
+             $CellContext`dt$[3], 
+             $CellContext`dt$[4], "Parity", SpanFromLeft, SpanFromLeft, ""}, 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], 
+              Part[$CellContext`d$$, 2], "", 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q1$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[1], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], "", 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q2$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[2], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", "", 
+              Part[$CellContext`d$$, 2], 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q3$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[3], Frame -> 
+                All]}], {}, 
+            Prepend[
+             MapThread[
+             Item[#, Background -> #2, Frame -> All, 
+               ItemSize -> {2, 2}]& , {$CellContext`cw$, {
+                $CellContext`c$[1], 
+                $CellContext`c$[2], 
+                $CellContext`c$[0], 
+                $CellContext`c$[3], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0]}}], 
+             Item[
+             "Transmitted word:", Alignment -> Right, ItemSize -> 10]], {}, 
+            Prepend[
+             Map[Item[
+               Setter[
+                Dynamic[$CellContext`errBit$$], #, 
+                If[# == 8, "None", " "], Appearance -> "AbuttingLeftRight"], 
+               ItemSize -> If[# == 8, 4, 2]]& , 
+              Range[8]], 
+             Item["Error:", Alignment -> Right]], {}, 
+            Join[{
+              Item["Received word:", Alignment -> Right, ItemSize -> 9]}, 
+             Map[Item[
+               $CellContext`b$[#], Background -> White, Frame -> All, 
+               ItemSize -> {2, 2}]& , 
+              Range[7]], {"", 
+              Item["Parity", ItemSize -> {4, 2}]}]}, 
+           Table[
+            Which[$CellContext`j == 0, "", 
+             And[$CellContext`j <= 7, Part[
+                $CellContext`p$[$CellContext`i], $CellContext`j] == 1], 
+             Item[
+              $CellContext`b$[$CellContext`j], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], $CellContext`j == 8, "\[Rule]", $CellContext`j == 9, 
+             Item[
+              $CellContext`pc$[$CellContext`i], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], True, ""], {$CellContext`i, 3}, {$CellContext`j, 0, 
+             10}], {{}, {
+             Item["Error check:", Alignment -> Right], 
+             Item[
+              StringForm["\!\(\*SubscriptBox[\(``\), \(\( \)\(2\)\)]\) = ``", 
+               Grid[{
+                 Map[Item[
+                   $CellContext`pc$[#], 
+                   Background -> $CellContext`c$[# + 3]]& , {3, 2, 1}]}, 
+                Frame -> All], $CellContext`tpc$], Alignment -> Left], 
+             SpanFromLeft}, {}, $CellContext`cor$}], 
+          Alignment -> {Center, Center}, ItemSize -> {2, 2}, 
+          BaseStyle -> {FontFamily -> "Times"}]], 
+      "Specifications" :> {{{$CellContext`d$$, {0, 1, 0, 1}}, {{0, 0, 0, 0}, {
+         0, 0, 0, 1}, {0, 0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 
+         1}, {0, 1, 1, 0}, {0, 1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1,
+          0}, {1, 0, 1, 1}, {1, 1, 0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 
+         1, 1}}, ControlType -> None}, {{$CellContext`errBit$$, 8}, {1, 2, 3, 
+         4, 5, 6, 7, 8}, ControlType -> None}}, 
+      "Options" :> {AutorunSequencing -> {2}}, 
+      "DefaultOptions" :> {ControllerLinking -> True}],
+     ImageSizeCache->{463., {262., 267.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellID->43545044,ExpressionUUID->"bbdaa006-3bf9-4973-b541-175c9dd5ee7c"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`d$$ = {0, 1, 0, 1}, $CellContext`errBit$$ = 
+    6, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`d$$], {0, 1, 0, 1}}, {{0, 0, 0, 0}, {0, 0, 0, 1}, {0,
+       0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 1}, {0, 1, 1, 0}, {0, 
+      1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1, 0}, {1, 0, 1, 1}, {1, 1,
+       0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 1, 1}}}, {{
+       Hold[$CellContext`errBit$$], 6}, {1, 2, 3, 4, 5, 6, 7, 8}}}, 
+    Typeset`size$$ = {421., {233.172119140625, 238.827880859375}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = 
+    True, $CellContext`d$1936265$$ = 0, $CellContext`errBit$1936266$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`d$$ = {0, 1, 0, 1}, $CellContext`errBit$$ = 
+        6}, "ControllerVariables" :> {
+        Hold[$CellContext`d$$, $CellContext`d$1936265$$, 0], 
+        Hold[$CellContext`errBit$$, $CellContext`errBit$1936266$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      Module[{$CellContext`c$, $CellContext`p$, $CellContext`pc$, \
+$CellContext`tpc$, $CellContext`cor$, $CellContext`dt$, $CellContext`q1$, \
+$CellContext`q2$, $CellContext`q3$, $CellContext`cw$, $CellContext`b$}, {
+           $CellContext`c$[0], 
+           $CellContext`c$[1], 
+           $CellContext`c$[2], 
+           $CellContext`c$[3], 
+           $CellContext`c$[4], 
+           $CellContext`c$[5], 
+           $CellContext`c$[6]} = {
+          LightGray, LightPink, LightGreen, LightBlue, LightMagenta, 
+           LightYellow, LightCyan}; $CellContext`p$[1] = {1, 0, 1, 0, 1, 0, 
+          1}; $CellContext`p$[2] = {0, 1, 1, 0, 0, 1, 1}; $CellContext`p$[
+          3] = {0, 0, 0, 1, 1, 1, 1}; $CellContext`dt$[
+           Pattern[$CellContext`n$, 
+            Blank[]]] := Item[
+           Style[
+            Toggler[
+             Dynamic[
+              Part[$CellContext`d$$, $CellContext`n$]], {0, 1}, FrameMargins -> 
+             4], Bold], Background -> LightGray, Frame -> 
+           All]; $CellContext`q1$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 2] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q2$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q3$ := 
+         Mod[Part[$CellContext`d$$, 2] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 
+           2]; $CellContext`cw$ := {$CellContext`q1$, $CellContext`q2$, 
+           Part[$CellContext`d$$, 1], $CellContext`q3$, 
+           Part[$CellContext`d$$, 2], 
+           Part[$CellContext`d$$, 3], 
+           Part[$CellContext`d$$, 4]}; $CellContext`b$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := 
+         If[$CellContext`errBit$$ == $CellContext`i$, 1 - 
+           Part[$CellContext`cw$, $CellContext`i$], 
+           Part[$CellContext`cw$, $CellContext`i$]]; $CellContext`pc$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := Mod[
+           Dot[
+            $CellContext`p$[$CellContext`i$], 
+            Map[$CellContext`b$, 
+             Range[7]]], 2]; $CellContext`tpc$ := 
+         4 $CellContext`pc$[3] + 
+          2 $CellContext`pc$[2] + $CellContext`pc$[1]; $CellContext`cor$ := 
+         Flatten[{
+            Item["Corrected word:", Alignment -> Right], 
+            Map[Item[#, Frame -> All]& , 
+             ReplacePart[
+              Map[$CellContext`b$, 
+               Range[7]], ReplaceAll[$CellContext`tpc$, 0 -> 8] -> 
+              Style[1 - $CellContext`b$[$CellContext`tpc$], Red]]]}]; Grid[
+          Join[{{
+             Item["Data:", Alignment -> Right], 
+             $CellContext`dt$[1], 
+             $CellContext`dt$[2], 
+             $CellContext`dt$[3], 
+             $CellContext`dt$[4], "Parity", SpanFromLeft, SpanFromLeft, ""}, 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], 
+              Part[$CellContext`d$$, 2], "", 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q1$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[1], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], "", 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q2$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[2], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", "", 
+              Part[$CellContext`d$$, 2], 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q3$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[3], Frame -> 
+                All]}], {}, 
+            Prepend[
+             MapThread[
+             Item[#, Background -> #2, Frame -> All, 
+               ItemSize -> {2, 2}]& , {$CellContext`cw$, {
+                $CellContext`c$[1], 
+                $CellContext`c$[2], 
+                $CellContext`c$[0], 
+                $CellContext`c$[3], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0]}}], 
+             Item[
+             "Transmitted word:", Alignment -> Right, ItemSize -> 10]], {}, 
+            Prepend[
+             Map[Item[
+               Setter[
+                Dynamic[$CellContext`errBit$$], #, 
+                If[# == 8, "None", " "], Appearance -> "AbuttingLeftRight"], 
+               ItemSize -> If[# == 8, 4, 2]]& , 
+              Range[8]], 
+             Item["Error:", Alignment -> Right]], {}, 
+            Join[{
+              Item["Received word:", Alignment -> Right, ItemSize -> 9]}, 
+             Map[Item[
+               $CellContext`b$[#], Background -> White, Frame -> All, 
+               ItemSize -> {2, 2}]& , 
+              Range[7]], {"", 
+              Item["Parity", ItemSize -> {4, 2}]}]}, 
+           Table[
+            Which[$CellContext`j == 0, "", 
+             And[$CellContext`j <= 7, Part[
+                $CellContext`p$[$CellContext`i], $CellContext`j] == 1], 
+             Item[
+              $CellContext`b$[$CellContext`j], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], $CellContext`j == 8, "\[Rule]", $CellContext`j == 9, 
+             Item[
+              $CellContext`pc$[$CellContext`i], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], True, ""], {$CellContext`i, 3}, {$CellContext`j, 0, 
+             10}], {{}, {
+             Item["Error check:", Alignment -> Right], 
+             Item[
+              StringForm["\!\(\*SubscriptBox[\(``\), \(\( \)\(2\)\)]\) = ``", 
+               Grid[{
+                 Map[Item[
+                   $CellContext`pc$[#], 
+                   Background -> $CellContext`c$[# + 3]]& , {3, 2, 1}]}, 
+                Frame -> All], $CellContext`tpc$], Alignment -> Left], 
+             SpanFromLeft}, {}, $CellContext`cor$}], 
+          Alignment -> {Center, Center}, ItemSize -> {2, 2}, 
+          BaseStyle -> {FontFamily -> "Times"}]], 
+      "Specifications" :> {{{$CellContext`d$$, {0, 1, 0, 1}}, {{0, 0, 0, 0}, {
+         0, 0, 0, 1}, {0, 0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 
+         1}, {0, 1, 1, 0}, {0, 1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1,
+          0}, {1, 0, 1, 1}, {1, 1, 0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 
+         1, 1}}, ControlType -> None}, {{$CellContext`errBit$$, 6}, {1, 2, 3, 
+         4, 5, 6, 7, 8}, ControlType -> None}}, 
+      "Options" :> {AutorunSequencing -> {2}}, 
+      "DefaultOptions" :> {ControllerLinking -> True}],
+     ImageSizeCache->{463., {262., 267.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellID->338012484,ExpressionUUID->"23d1cd37-8f2d-4953-8f02-8fa77507def4"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`d$$ = {0, 1, 1, 1}, $CellContext`errBit$$ = 
+    6, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`d$$], {0, 1, 1, 1}}, {{0, 0, 0, 0}, {0, 0, 0, 1}, {0,
+       0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 1}, {0, 1, 1, 0}, {0, 
+      1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1, 0}, {1, 0, 1, 1}, {1, 1,
+       0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 1, 1}}}, {{
+       Hold[$CellContext`errBit$$], 6}, {1, 2, 3, 4, 5, 6, 7, 8}}}, 
+    Typeset`size$$ = {421., {233.172119140625, 238.827880859375}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = 
+    True, $CellContext`d$1936320$$ = 0, $CellContext`errBit$1936321$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`d$$ = {0, 1, 1, 1}, $CellContext`errBit$$ = 
+        6}, "ControllerVariables" :> {
+        Hold[$CellContext`d$$, $CellContext`d$1936320$$, 0], 
+        Hold[$CellContext`errBit$$, $CellContext`errBit$1936321$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      Module[{$CellContext`c$, $CellContext`p$, $CellContext`pc$, \
+$CellContext`tpc$, $CellContext`cor$, $CellContext`dt$, $CellContext`q1$, \
+$CellContext`q2$, $CellContext`q3$, $CellContext`cw$, $CellContext`b$}, {
+           $CellContext`c$[0], 
+           $CellContext`c$[1], 
+           $CellContext`c$[2], 
+           $CellContext`c$[3], 
+           $CellContext`c$[4], 
+           $CellContext`c$[5], 
+           $CellContext`c$[6]} = {
+          LightGray, LightPink, LightGreen, LightBlue, LightMagenta, 
+           LightYellow, LightCyan}; $CellContext`p$[1] = {1, 0, 1, 0, 1, 0, 
+          1}; $CellContext`p$[2] = {0, 1, 1, 0, 0, 1, 1}; $CellContext`p$[
+          3] = {0, 0, 0, 1, 1, 1, 1}; $CellContext`dt$[
+           Pattern[$CellContext`n$, 
+            Blank[]]] := Item[
+           Style[
+            Toggler[
+             Dynamic[
+              Part[$CellContext`d$$, $CellContext`n$]], {0, 1}, FrameMargins -> 
+             4], Bold], Background -> LightGray, Frame -> 
+           All]; $CellContext`q1$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 2] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q2$ := 
+         Mod[Part[$CellContext`d$$, 1] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 2]; $CellContext`q3$ := 
+         Mod[Part[$CellContext`d$$, 2] + Part[$CellContext`d$$, 3] + 
+           Part[$CellContext`d$$, 4], 
+           2]; $CellContext`cw$ := {$CellContext`q1$, $CellContext`q2$, 
+           Part[$CellContext`d$$, 1], $CellContext`q3$, 
+           Part[$CellContext`d$$, 2], 
+           Part[$CellContext`d$$, 3], 
+           Part[$CellContext`d$$, 4]}; $CellContext`b$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := 
+         If[$CellContext`errBit$$ == $CellContext`i$, 1 - 
+           Part[$CellContext`cw$, $CellContext`i$], 
+           Part[$CellContext`cw$, $CellContext`i$]]; $CellContext`pc$[
+           Pattern[$CellContext`i$, 
+            Blank[]]] := Mod[
+           Dot[
+            $CellContext`p$[$CellContext`i$], 
+            Map[$CellContext`b$, 
+             Range[7]]], 2]; $CellContext`tpc$ := 
+         4 $CellContext`pc$[3] + 
+          2 $CellContext`pc$[2] + $CellContext`pc$[1]; $CellContext`cor$ := 
+         Flatten[{
+            Item["Corrected word:", Alignment -> Right], 
+            Map[Item[#, Frame -> All]& , 
+             ReplacePart[
+              Map[$CellContext`b$, 
+               Range[7]], ReplaceAll[$CellContext`tpc$, 0 -> 8] -> 
+              Style[1 - $CellContext`b$[$CellContext`tpc$], Red]]]}]; Grid[
+          Join[{{
+             Item["Data:", Alignment -> Right], 
+             $CellContext`dt$[1], 
+             $CellContext`dt$[2], 
+             $CellContext`dt$[3], 
+             $CellContext`dt$[4], "Parity", SpanFromLeft, SpanFromLeft, ""}, 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], 
+              Part[$CellContext`d$$, 2], "", 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q1$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[1], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", 
+              Part[$CellContext`d$$, 1], "", 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q2$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[2], Frame -> 
+                All]}], 
+            ReplaceAll[{" ", "", 
+              Part[$CellContext`d$$, 2], 
+              Part[$CellContext`d$$, 3], 
+              Part[$CellContext`d$$, 4], "\[Rule]", $CellContext`q3$, "", 
+              ""}, {Pattern[$CellContext`a$, 
+                Blank[Integer]] :> 
+              Item[$CellContext`a$, Background -> $CellContext`c$[3], Frame -> 
+                All]}], {}, 
+            Prepend[
+             MapThread[
+             Item[#, Background -> #2, Frame -> All, 
+               ItemSize -> {2, 2}]& , {$CellContext`cw$, {
+                $CellContext`c$[1], 
+                $CellContext`c$[2], 
+                $CellContext`c$[0], 
+                $CellContext`c$[3], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0], 
+                $CellContext`c$[0]}}], 
+             Item[
+             "Transmitted word:", Alignment -> Right, ItemSize -> 10]], {}, 
+            Prepend[
+             Map[Item[
+               Setter[
+                Dynamic[$CellContext`errBit$$], #, 
+                If[# == 8, "None", " "], Appearance -> "AbuttingLeftRight"], 
+               ItemSize -> If[# == 8, 4, 2]]& , 
+              Range[8]], 
+             Item["Error:", Alignment -> Right]], {}, 
+            Join[{
+              Item["Received word:", Alignment -> Right, ItemSize -> 9]}, 
+             Map[Item[
+               $CellContext`b$[#], Background -> White, Frame -> All, 
+               ItemSize -> {2, 2}]& , 
+              Range[7]], {"", 
+              Item["Parity", ItemSize -> {4, 2}]}]}, 
+           Table[
+            Which[$CellContext`j == 0, "", 
+             And[$CellContext`j <= 7, Part[
+                $CellContext`p$[$CellContext`i], $CellContext`j] == 1], 
+             Item[
+              $CellContext`b$[$CellContext`j], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], $CellContext`j == 8, "\[Rule]", $CellContext`j == 9, 
+             Item[
+              $CellContext`pc$[$CellContext`i], 
+              Background -> $CellContext`c$[$CellContext`i + 3], Frame -> 
+              All], True, ""], {$CellContext`i, 3}, {$CellContext`j, 0, 
+             10}], {{}, {
+             Item["Error check:", Alignment -> Right], 
+             Item[
+              StringForm["\!\(\*SubscriptBox[\(``\), \(\( \)\(2\)\)]\) = ``", 
+               Grid[{
+                 Map[Item[
+                   $CellContext`pc$[#], 
+                   Background -> $CellContext`c$[# + 3]]& , {3, 2, 1}]}, 
+                Frame -> All], $CellContext`tpc$], Alignment -> Left], 
+             SpanFromLeft}, {}, $CellContext`cor$}], 
+          Alignment -> {Center, Center}, ItemSize -> {2, 2}, 
+          BaseStyle -> {FontFamily -> "Times"}]], 
+      "Specifications" :> {{{$CellContext`d$$, {0, 1, 1, 1}}, {{0, 0, 0, 0}, {
+         0, 0, 0, 1}, {0, 0, 1, 0}, {0, 0, 1, 1}, {0, 1, 0, 0}, {0, 1, 0, 
+         1}, {0, 1, 1, 0}, {0, 1, 1, 1}, {1, 0, 0, 0}, {1, 0, 0, 1}, {1, 0, 1,
+          0}, {1, 0, 1, 1}, {1, 1, 0, 0}, {1, 1, 0, 1}, {1, 1, 1, 0}, {1, 1, 
+         1, 1}}, ControlType -> None}, {{$CellContext`errBit$$, 6}, {1, 2, 3, 
+         4, 5, 6, 7, 8}, ControlType -> None}}, 
+      "Options" :> {AutorunSequencing -> {2}}, 
+      "DefaultOptions" :> {ControllerLinking -> True}],
+     ImageSizeCache->{463., {262., 267.}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellID->95596601,ExpressionUUID->"bb72926f-d00b-489d-8da1-26f940534f17"]
+}, Open  ]],
+
+Cell["", "DetailsSection",ExpressionUUID->"0ecf4f41-3e06-47ca-844a-6cf35b5cb875"],
+
+Cell[CellGroupData[{
+
+Cell["", "ControlSuggestionsSection",ExpressionUUID->"34c50841-d319-4dbc-8b89-9776b863390e"],
+
+Cell[BoxData[
+ TooltipBox[
+  RowBox[{
+   CheckboxBox[False], Cell[
+   " Resize Images",ExpressionUUID->"8e7918e3-abf1-48af-af4c-636e3f471e63"]}],
+  "\"Click inside an image to reveal its orange resize frame.\\nDrag any of \
+the orange resize handles to resize the image.\""]], "ControlSuggestions",
+ FontFamily->"Verdana",
+ CellTags->
+  "ResizeImages",ExpressionUUID->"79638149-3255-40dc-806b-187fd2dcf602"],
+
+Cell[BoxData[
+ TooltipBox[
+  RowBox[{
+   CheckboxBox[False], Cell[
+   " Rotate and Zoom in 3D",ExpressionUUID->
+    "33f3939f-7784-46a1-809e-136e7dde8cc5"]}],
+  RowBox[{
+   "\"Drag a 3D graphic to rotate it. Starting the drag near the center \
+tumbles\\nthe graphic; starting near a corner turns it parallel to the plane \
+of the screen.\\nHold down \"", 
+    FrameBox[
+    "Ctrl", Background -> GrayLevel[0.9], FrameMargins -> 2, FrameStyle -> 
+     GrayLevel[0.9]], "\" (or \"", 
+    FrameBox[
+    "Cmd", Background -> GrayLevel[0.9], FrameMargins -> 2, FrameStyle -> 
+     GrayLevel[0.9]], 
+    "\" on Mac) and drag up and down to zoom.\""}]]], "ControlSuggestions",
+ FontFamily->"Verdana",
+ CellTags->
+  "RotateAndZoomIn3D",ExpressionUUID->"50025a08-2254-43cd-8a1c-b4a2c48cda70"],
+
+Cell[BoxData[
+ TooltipBox[
+  RowBox[{
+   CheckboxBox[False], Cell[
+   " Drag Locators",ExpressionUUID->"09a4191f-f910-487f-a74e-ed8e1ec8a583"]}],
+  RowBox[{"\"Drag any locator (\"", 
+    GraphicsBox[
+     LocatorBox[
+      Scaled[{0.5, 0.5}]], ImageSize -> 20], 
+    "\", etc.) to move it around.\""}]]], "ControlSuggestions",
+ FontFamily->"Verdana",
+ CellTags->
+  "DragLocators",ExpressionUUID->"199f6b6d-ea07-4041-8ced-788b3101948f"],
+
+Cell[BoxData[
+ TooltipBox[
+  RowBox[{
+   CheckboxBox[False], Cell[
+   " Create and Delete Locators",ExpressionUUID->
+    "d7df7f62-8295-4b44-86a9-c65f7c788b9f"]}],
+  RowBox[{"\"Insert a new locator in the graphic by holding down the \"", 
+    FrameBox[
+    "Alt", Background -> GrayLevel[0.9], FrameMargins -> 2, FrameStyle -> 
+     GrayLevel[0.9]], 
+    "\" key\\nand clicking where you want it to be. Delete a locator by \
+clicking it\\nwhile holding down the \"", 
+    FrameBox[
+    "Alt", Background -> GrayLevel[0.9], FrameMargins -> 2, FrameStyle -> 
+     GrayLevel[0.9]], "\" key.\""}]]], "ControlSuggestions",
+ FontFamily->"Verdana",
+ CellTags->
+  "CreateAndDeleteLocators",ExpressionUUID->"849bf13c-6711-4724-9ac1-\
+b8485b20fc46"],
+
+Cell[BoxData[
+ TooltipBox[
+  RowBox[{
+   CheckboxBox[False], Cell[
+   " Slider Zoom",ExpressionUUID->"3d10e668-4e47-44d5-9895-8eaf918586af"]}],
+  RowBox[{"\"Hold down the \"", 
+    FrameBox[
+    "Alt", Background -> GrayLevel[0.9], FrameMargins -> 2, FrameStyle -> 
+     GrayLevel[0.9]], 
+    "\" key while moving a slider to make fine adjustments in the slider \
+value.\\nHold \"", 
+    FrameBox[
+    "Ctrl", Background -> GrayLevel[0.9], FrameMargins -> 2, FrameStyle -> 
+     GrayLevel[0.9]], "\" and/or \"", 
+    FrameBox[
+    "Shift", Background -> GrayLevel[0.9], FrameMargins -> 2, FrameStyle -> 
+     GrayLevel[0.9]], "\" at the same time as \"", 
+    FrameBox[
+    "Alt", Background -> GrayLevel[0.9], FrameMargins -> 2, FrameStyle -> 
+     GrayLevel[0.9]], 
+    "\" to make ever finer adjustments.\""}]]], "ControlSuggestions",
+ FontFamily->"Verdana",
+ CellTags->
+  "SliderZoom",ExpressionUUID->"b824b5dc-4047-420c-9e08-e0cb0117282f"],
+
+Cell[BoxData[
+ TooltipBox[
+  RowBox[{
+   CheckboxBox[False], Cell[
+   " Gamepad Controls",ExpressionUUID->
+    "62ba0765-d36f-4c1a-910b-90d20c0bd2bc"]}],
+  "\"Control this Demonstration with a gamepad or other\\nhuman interface \
+device connected to your computer.\""]], "ControlSuggestions",
+ CellChangeTimes->{3.35696210375764*^9, 3.3895522232313623`*^9},
+ FontFamily->"Verdana",
+ CellTags->
+  "GamepadControls",ExpressionUUID->"4c25b544-e45a-47cb-9281-7445c1ff2579"],
+
+Cell[BoxData[
+ TooltipBox[
+  RowBox[{
+   CheckboxBox[False], Cell[
+   " Automatic Animation",ExpressionUUID->
+    "de4f43c8-39b9-4104-84e9-137d78028226"]}],
+  RowBox[{"\"Animate a slider in this Demonstration by clicking the\"", 
+    AdjustmentBox[
+     Cell[
+      GraphicsData[
+      "CompressedBitmap", 
+       "eJzzTSzJSM1NLMlMTlRwL0osyMhMLlZwyy8CCjEzMjAwcIKwAgOI/R/IhBKc\n\
+/4EAyGAG0f+nTZsGwgysIJIRKsWKLAXGIHFmEpUgLADxWUAkI24jZs+eTaEt\n\
+IG+wQKRmzJgBlYf5lhEA30OqWA=="], "Graphics", ImageSize -> {9, 9}, ImageMargins -> 
+      0, CellBaseline -> Baseline], BoxBaselineShift -> 0.1839080459770115, 
+     BoxMargins -> {{0., 0.}, {-0.1839080459770115, 0.1839080459770115}}], 
+    "\"button\\nnext to the slider, and then clicking the play button that \
+appears.\\nAnimate all controls by selecting \"", 
+    StyleBox["Autorun", FontWeight -> "Bold"], "\" from the\"", 
+    AdjustmentBox[
+     Cell[
+      GraphicsData[
+      "CompressedBitmap", 
+       "eJyNULENwyAQfEySIlMwTVJlCGRFsosokeNtqBmDBagoaZjAI1C8/8GUUUC6\n\
+57h7cQ8PvU7Pl17nUav7oj/TPH7V7b2QJAUAXBkKmCPRowxICy64bRvGGNF7\n\
+X8CctGoDSN4xhIDGGDhzFXwUh3/ClBKrDQPmnGXtI6u0OOd+tZBVUqy1xSaH\n\
+UqiK6pPe4XdEdAz6563tx/gejuORGMxJaz8mdpJn7hc="], "Graphics", 
+      ImageSize -> {10, 10}, ImageMargins -> 0, CellBaseline -> Baseline], 
+     BoxBaselineShift -> 0.1839080459770115, 
+     BoxMargins -> {{0., 0.}, {-0.1839080459770115, 0.1839080459770115}}], 
+    "\"menu.\""}]]], "ControlSuggestions",
+ FontFamily->"Verdana",
+ CellTags->
+  "AutomaticAnimation",ExpressionUUID->"6d4de2c0-c34f-41eb-b463-3111eb3b8191"],
+
+Cell[BoxData[
+ TooltipBox[
+  RowBox[{
+   CheckboxBox[False], Cell[
+   " Bookmark Animation",ExpressionUUID->
+    "c380c4f3-3cbf-45e9-b14f-eacb39b64c91"]}],
+  RowBox[{
+   "\"See a prepared animation of this Demonstration by selecting\\n\"", 
+    StyleBox["Animate Bookmarks", FontWeight -> "Bold"], "\" from the\"", 
+    AdjustmentBox[
+     Cell[
+      GraphicsData[
+      "CompressedBitmap", 
+       "eJyNULENwyAQfEySIlMwTVJlCGRFsosokeNtqBmDBagoaZjAI1C8/8GUUUC6\n\
+57h7cQ8PvU7Pl17nUav7oj/TPH7V7b2QJAUAXBkKmCPRowxICy64bRvGGNF7\n\
+X8CctGoDSN4xhIDGGDhzFXwUh3/ClBKrDQPmnGXtI6u0OOd+tZBVUqy1xSaH\n\
+UqiK6pPe4XdEdAz6563tx/gejuORGMxJaz8mdpJn7hc="], "Graphics", 
+      ImageSize -> {10, 10}, ImageMargins -> 0, CellBaseline -> Baseline], 
+     BoxBaselineShift -> 0.1839080459770115, 
+     BoxMargins -> {{0., 0.}, {-0.1839080459770115, 0.1839080459770115}}], 
+    "\"menu.\""}]]], "ControlSuggestions",
+ FontFamily->"Verdana",
+ CellTags->
+  "BookmarkAnimation",ExpressionUUID->"400d927d-e35b-4d9c-987e-95b9c62e9ceb"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "SearchTermsSection",ExpressionUUID->"ea5f9856-84c9-4ee2-bd38-cdc07aa64c28"],
+
+Cell["binary", "SearchTerms",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.454927829230083*^9, 3.454927831147332*^9}},
+ CellID->427602635,ExpressionUUID->"88132b98-ff49-4b55-ad82-23b2dfbbc6b6"],
+
+Cell["code", "SearchTerms",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.454927832047307*^9, 3.454927833011265*^9}, {
+   3.4549280993852577`*^9, 3.454928099388969*^9}},
+ CellID->1237203583,ExpressionUUID->"2c1f3b75-3406-4a3a-b14e-b3e066d14c9f"],
+
+Cell["error-correcting", "SearchTerms",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.454928099672316*^9, 3.45492810234335*^9}},
+ CellID->67318045,ExpressionUUID->"0941361f-f8e9-4ff6-adb0-81a585e27ff1"],
+
+Cell["Hamming", "SearchTerms",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.454927833367354*^9, 3.454927834499317*^9}},
+ CellID->1743949227,ExpressionUUID->"2ed86635-0b8b-4f6e-b328-18d6469ec3e9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "RelatedLinksSection",ExpressionUUID->"3edbe405-0b42-43dc-9c4c-b24b645ff026"],
+
+Cell[TextData[ButtonBox["Hamming Code",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["http://mathworld.wolfram.com/HammingCode.html"], None},
+ ButtonNote->"http://mathworld.wolfram.com/HammingCode.html"]], "RelatedLinks",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.454956929695271*^9, 3.454956936616613*^9}, {
+   3.4549569809531527`*^9, 3.454956980963076*^9}},
+ CellID->703178672,ExpressionUUID->"4ee6eed8-6dae-4e01-9ea7-6ef177dc1cda"],
+
+Cell[TextData[ButtonBox["Error-Correcting Code",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["http://mathworld.wolfram.com/Error-CorrectingCode.html"], None},
+ ButtonNote->
+  "http://mathworld.wolfram.com/Error-CorrectingCode.html"]], "RelatedLinks",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.454956942590551*^9, 3.4549569702151823`*^9}},
+ CellID->395843479,ExpressionUUID->"ff4e9eca-7cdd-4272-bb59-a46776dbd892"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "AuthorSection",ExpressionUUID->"fd6e4f39-2577-41f0-b843-09829c2c873b"],
+
+Cell[TextData[{
+ "Contributed by: ",
+ ButtonBox["Jacob A. Siehler",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["http://demonstrations.wolfram.com/author.html?author=Jacob+A.+\
+Siehler"], None},
+  ButtonNote->
+   "http://demonstrations.wolfram.com/author.html?author=Jacob+A.+Siehler"]
+}], "Author",
+ CellChangeTimes->{
+  3.35696210375764*^9, {3.432333043774981*^9, 3.432333045441087*^9}, {
+   3.4549278606726713`*^9, 
+   3.454927862880155*^9}},ExpressionUUID->"47f0860a-b99c-4444-a4a0-\
+4394cf2eadcc"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1605, 974},
+WindowMargins->{{Automatic, 143}, {Automatic, 0}},
+FrontEndVersion->"13.2 for Mac OS X x86 (64-bit) (January 30, 2023)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "Demonstration.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"1459169f-0d1b-48b0-a41e-75af33c5cd98"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "ResizeImages"->{
+  Cell[67989, 1462, 407, 9, 22, "ControlSuggestions",ExpressionUUID->"79638149-3255-40dc-806b-187fd2dcf602",
+   CellTags->"ResizeImages"]},
+ "RotateAndZoomIn3D"->{
+  Cell[68399, 1473, 783, 19, 22, "ControlSuggestions",ExpressionUUID->"50025a08-2254-43cd-8a1c-b4a2c48cda70",
+   CellTags->"RotateAndZoomIn3D"]},
+ "DragLocators"->{
+  Cell[69185, 1494, 435, 12, 22, "ControlSuggestions",ExpressionUUID->"199f6b6d-ea07-4041-8ced-788b3101948f",
+   CellTags->"DragLocators"]},
+ "CreateAndDeleteLocators"->{
+  Cell[69623, 1508, 739, 18, 22, "ControlSuggestions",ExpressionUUID->"849bf13c-6711-4724-9ac1-b8485b20fc46",
+   CellTags->"CreateAndDeleteLocators"]},
+ "SliderZoom"->{
+  Cell[70365, 1528, 944, 23, 22, "ControlSuggestions",ExpressionUUID->"b824b5dc-4047-420c-9e08-e0cb0117282f",
+   CellTags->"SliderZoom"]},
+ "GamepadControls"->{
+  Cell[71312, 1553, 469, 11, 22, "ControlSuggestions",ExpressionUUID->"4c25b544-e45a-47cb-9281-7445c1ff2579",
+   CellTags->"GamepadControls"]},
+ "AutomaticAnimation"->{
+  Cell[71784, 1566, 1564, 33, 22, "ControlSuggestions",ExpressionUUID->"6d4de2c0-c34f-41eb-b463-3111eb3b8191",
+   CellTags->"AutomaticAnimation"]},
+ "BookmarkAnimation"->{
+  Cell[73351, 1601, 1008, 23, 22, "ControlSuggestions",ExpressionUUID->"400d927d-e35b-4d9c-987e-95b9c62e9ceb",
+   CellTags->"BookmarkAnimation"]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"ResizeImages", 77397, 1712},
+ {"RotateAndZoomIn3D", 77561, 1715},
+ {"DragLocators", 77726, 1718},
+ {"CreateAndDeleteLocators", 77897, 1721},
+ {"SliderZoom", 78066, 1724},
+ {"GamepadControls", 78227, 1727},
+ {"AutomaticAnimation", 78396, 1730},
+ {"BookmarkAnimation", 78568, 1733}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[567, 22, 216, 4, 76, "DemoTitle",ExpressionUUID->"48742c5d-4126-48ca-9c25-e9278646d50d"],
+Cell[786, 28, 88, 0, 301, "InitializationSection",ExpressionUUID->"edaff184-756a-43c0-b800-426eaa327ab1"],
+Cell[CellGroupData[{
+Cell[899, 32, 84, 0, 205, "ManipulateSection",ExpressionUUID->"0a611aa3-623a-49e0-ba3a-9eba2c8d32c1"],
+Cell[CellGroupData[{
+Cell[1008, 36, 20780, 465, 1368, "Input",ExpressionUUID->"d903eade-8652-4e4f-a2c0-c8267fb134c8",
+ CellID->1136648352],
+Cell[21791, 503, 8859, 180, 541, "Output",ExpressionUUID->"a2077cfe-2497-4ab5-8bc8-d5ee0dcddcf7",
+ CellID->87949421]
+}, {2}]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[30696, 689, 91, 0, 181, "ManipulateCaptionSection",ExpressionUUID->"ee651a9a-e351-4b7e-8a61-1e0d2eac907a"],
+Cell[30790, 691, 1013, 17, 55, "ManipulateCaption",ExpressionUUID->"5a26c875-3563-4cf4-98ba-77606c3b9bb1"],
+Cell[31806, 710, 550, 9, 23, "ManipulateCaption",ExpressionUUID->"85d1b2b1-082d-4857-9f97-24c9c1cbceee",
+ CellID->1786587344]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[32393, 724, 83, 0, 179, "ThumbnailSection",ExpressionUUID->"bd76309c-c1b5-401f-8f77-9f30f2703441"],
+Cell[32479, 726, 8791, 179, 541, "Output",ExpressionUUID->"d1edef9e-6e10-464f-9dce-194c286b81c2",
+ CellID->44940442]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[41307, 910, 83, 0, 149, "SnapshotsSection",ExpressionUUID->"ee8335e7-3297-4342-a6b4-4ae738e6854c"],
+Cell[41393, 912, 8791, 179, 541, "Output",ExpressionUUID->"bbdaa006-3bf9-4973-b541-175c9dd5ee7c",
+ CellID->43545044],
+Cell[50187, 1093, 8792, 179, 37, "Output",ExpressionUUID->"23d1cd37-8f2d-4953-8f02-8fa77507def4",
+ CellID->338012484],
+Cell[58982, 1274, 8791, 179, 37, "Output",ExpressionUUID->"bb72926f-d00b-489d-8da1-26f940534f17",
+ CellID->95596601]
+}, Open  ]],
+Cell[67788, 1456, 81, 0, 332, "DetailsSection",ExpressionUUID->"0ecf4f41-3e06-47ca-844a-6cf35b5cb875"],
+Cell[CellGroupData[{
+Cell[67894, 1460, 92, 0, 108, "ControlSuggestionsSection",ExpressionUUID->"34c50841-d319-4dbc-8b89-9776b863390e"],
+Cell[67989, 1462, 407, 9, 22, "ControlSuggestions",ExpressionUUID->"79638149-3255-40dc-806b-187fd2dcf602",
+ CellTags->"ResizeImages"],
+Cell[68399, 1473, 783, 19, 22, "ControlSuggestions",ExpressionUUID->"50025a08-2254-43cd-8a1c-b4a2c48cda70",
+ CellTags->"RotateAndZoomIn3D"],
+Cell[69185, 1494, 435, 12, 22, "ControlSuggestions",ExpressionUUID->"199f6b6d-ea07-4041-8ced-788b3101948f",
+ CellTags->"DragLocators"],
+Cell[69623, 1508, 739, 18, 22, "ControlSuggestions",ExpressionUUID->"849bf13c-6711-4724-9ac1-b8485b20fc46",
+ CellTags->"CreateAndDeleteLocators"],
+Cell[70365, 1528, 944, 23, 22, "ControlSuggestions",ExpressionUUID->"b824b5dc-4047-420c-9e08-e0cb0117282f",
+ CellTags->"SliderZoom"],
+Cell[71312, 1553, 469, 11, 22, "ControlSuggestions",ExpressionUUID->"4c25b544-e45a-47cb-9281-7445c1ff2579",
+ CellTags->"GamepadControls"],
+Cell[71784, 1566, 1564, 33, 22, "ControlSuggestions",ExpressionUUID->"6d4de2c0-c34f-41eb-b463-3111eb3b8191",
+ CellTags->"AutomaticAnimation"],
+Cell[73351, 1601, 1008, 23, 22, "ControlSuggestions",ExpressionUUID->"400d927d-e35b-4d9c-987e-95b9c62e9ceb",
+ CellTags->"BookmarkAnimation"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[74396, 1629, 85, 0, 152, "SearchTermsSection",ExpressionUUID->"ea5f9856-84c9-4ee2-bd38-cdc07aa64c28"],
+Cell[74484, 1631, 194, 3, 22, "SearchTerms",ExpressionUUID->"88132b98-ff49-4b55-ad82-23b2dfbbc6b6",
+ CellID->427602635],
+Cell[74681, 1636, 245, 4, 22, "SearchTerms",ExpressionUUID->"2c1f3b75-3406-4a3a-b14e-b3e066d14c9f",
+ CellID->1237203583],
+Cell[74929, 1642, 202, 3, 22, "SearchTerms",ExpressionUUID->"0941361f-f8e9-4ff6-adb0-81a585e27ff1",
+ CellID->67318045],
+Cell[75134, 1647, 196, 3, 22, "SearchTerms",ExpressionUUID->"2ed86635-0b8b-4f6e-b328-18d6469ec3e9",
+ CellID->1743949227]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[75367, 1655, 86, 0, 138, "RelatedLinksSection",ExpressionUUID->"3edbe405-0b42-43dc-9c4c-b24b645ff026"],
+Cell[75456, 1657, 440, 8, 22, "RelatedLinks",ExpressionUUID->"4ee6eed8-6dae-4e01-9ea7-6ef177dc1cda",
+ CellID->703178672],
+Cell[75899, 1667, 420, 8, 22, "RelatedLinks",ExpressionUUID->"ff4e9eca-7cdd-4272-bb59-a46776dbd892",
+ CellID->395843479]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[76356, 1680, 80, 0, 136, "AuthorSection",ExpressionUUID->"fd6e4f39-2577-41f0-b843-09829c2c873b"],
+Cell[76439, 1682, 508, 14, 22, "Author",ExpressionUUID->"47f0860a-b99c-4444-a4a0-4394cf2eadcc"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
